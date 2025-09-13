@@ -1,0 +1,633 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Mon Jan 20 10:07:04 2025
+
+@author: dines
+"""
+
+import pandas as pd
+import numpy as np
+bus_data = pd.read_csv(r"C:\Users\dines\Downloads\Operational_Bus_data - Operational_Bus_data.csv")
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.preprocessing import MinMaxScaler
+
+columns_to_analyze = [
+    'Trips per Day',
+    'Bus Stops Covered',
+    'Frequency (mins)',
+    'Distance Travelled (km)',
+    'Time (mins)',
+    'Tickets Sold',
+    'Revenue Generated (INR)'
+]
+
+#First Momentum Quatumn
+print("# Trips per Day")
+mean_trips = bus_data['Trips per Day'].mean()
+print("Mean:", mean_trips)
+
+median_trips = bus_data['Trips per Day'].median()
+print("Median:", median_trips)
+
+mode_trips = bus_data['Trips per Day'].mode()
+print("Mode:", mode_trips.tolist())  # .tolist() to display mode values clearly
+
+print("\n")
+
+# Bus Stops Covered
+print("# Bus Stops Covered")
+mean_bus_stops = bus_data['Bus Stops Covered'].mean()
+print("Mean:", mean_bus_stops)
+
+median_bus_stops = bus_data['Bus Stops Covered'].median()
+print("Median:", median_bus_stops)
+
+mode_bus_stops = bus_data['Bus Stops Covered'].mode()
+print("Mode:", mode_bus_stops.tolist())
+
+print("\n")
+
+# Frequency (mins)
+print("# Frequency (mins)")
+mean_frequency = bus_data['Frequency (mins)'].mean()
+print("Mean:", mean_frequency)
+
+median_frequency = bus_data['Frequency (mins)'].median()
+print("Median:", median_frequency)
+
+mode_frequency = bus_data['Frequency (mins)'].mode()
+print("Mode:", mode_frequency.tolist())
+
+print("\n")
+
+# Distance Travelled (km)
+print("# Distance Travelled (km)")
+mean_distance = bus_data['Distance Travelled (km)'].mean()
+print("Mean:", mean_distance)
+
+median_distance = bus_data['Distance Travelled (km)'].median()
+print("Median:", median_distance)
+
+mode_distance = bus_data['Distance Travelled (km)'].mode()
+print("Mode:", mode_distance.tolist())
+
+print("\n")
+
+# Time (mins)
+print("# Time (mins)")
+mean_time = bus_data['Time (mins)'].mean()
+print("Mean:", mean_time)
+
+median_time = bus_data['Time (mins)'].median()
+print("Median:", median_time)
+
+mode_time = bus_data['Time (mins)'].mode()
+print("Mode:", mode_time.tolist())
+
+print("\n")
+
+# Tickets Sold
+print("# Tickets Sold")
+mean_tickets = bus_data['Tickets Sold'].mean()
+print("Mean:", mean_tickets)
+
+median_tickets = bus_data['Tickets Sold'].median()
+print("Median:", median_tickets)
+
+mode_tickets = bus_data['Tickets Sold'].mode()
+print("Mode:", mode_tickets.tolist())
+
+print("\n")
+
+# Revenue Generated (INR)
+print("# Revenue Generated (INR)")
+mean_revenue = bus_data['Revenue Generated (INR)'].mean()
+print("Mean:", mean_revenue)
+
+median_revenue = bus_data['Revenue Generated (INR)'].median()
+print("Median:", median_revenue)
+
+mode_revenue = bus_data['Revenue Generated (INR)'].mode()
+print("Mode:", mode_revenue.tolist())
+
+
+
+#OUTPUT
+# Trips per Day
+#Mean: 12.3436755848158 
+#Median: 12.0
+#Mode: [12]
+
+
+# Bus Stops Covered
+#Mean: 17.96673203529906
+#Median: 18.0
+#Mode: [21]
+
+
+# Frequency (mins)
+#Mean: 18.147665124106016
+#Median: 15.0
+#Mode: [20.0]
+
+
+# Distance Travelled (km)
+#Mean: 29.276346167332914
+#Median: 28.4
+#Mode: [49.91]
+
+
+# Time (mins)
+#Mean: 65.54983155530601
+#Median: 66.0
+#Mode: [77.0]
+
+
+# Tickets Sold
+#Mean: 298.063244151842
+#Median: 297.0
+#Mode: [336]
+
+
+# Revenue Generated (INR)
+#Mean: 9125.130469572628
+#Median: 7710.9009155
+#Mode: [1407.57,14918.56]
+
+
+ # ------------------------------------------------------------------------------------------------------
+
+#Second Momentum Quantile
+
+trips_stddev = bus_data['Trips per Day'].std()
+print("Standard Deviation of Trips per Day:", trips_stddev)
+
+trips_range = bus_data['Trips per Day'].max() - bus_data['Trips per Day'].min()
+print("Range of Trips per Day:", trips_range)
+
+trips_variance = bus_data['Trips per Day'].var()
+print("Variance of Trips per Day:", trips_variance)
+
+# 2) Bus Stops Covered
+bus_stops_stddev = bus_data['Bus Stops Covered'].std()
+print("Standard Deviation of Bus Stops Covered:", bus_stops_stddev)
+
+bus_stops_range = bus_data['Bus Stops Covered'].max() - bus_data['Bus Stops Covered'].min()
+print("Range of Bus Stops Covered:", bus_stops_range)
+
+bus_stops_variance = bus_data['Bus Stops Covered'].var()
+print("Variance of Bus Stops Covered:", bus_stops_variance)
+
+# 3) Frequency (mins)
+frequency_stddev = bus_data['Frequency (mins)'].std()
+print("Standard Deviation of Frequency (mins):", frequency_stddev)
+
+frequency_range = bus_data['Frequency (mins)'].max() - bus_data['Frequency (mins)'].min()
+print("Range of Frequency (mins):", frequency_range)
+
+frequency_variance = bus_data['Frequency (mins)'].var()
+print("Variance of Frequency (mins):", frequency_variance)
+
+# 4) Distance Travelled (km)
+distance_stddev = bus_data['Distance Travelled (km)'].std()
+print("Standard Deviation of Distance Travelled (km):", distance_stddev)
+
+distance_range = bus_data['Distance Travelled (km)'].max() - bus_data['Distance Travelled (km)'].min()
+print("Range of Distance Travelled (km):", distance_range)
+
+distance_variance = bus_data['Distance Travelled (km)'].var()
+print("Variance of Distance Travelled (km):", distance_variance)
+
+# 5) Time (mins)
+time_stddev = bus_data['Time (mins)'].std()
+print("Standard Deviation of Time (mins):", time_stddev)
+
+time_range = bus_data['Time (mins)'].max() - bus_data['Time (mins)'].min()
+print("Range of Time (mins):", time_range)
+
+time_variance = bus_data['Time (mins)'].var()
+print("Variance of Time (mins):", time_variance)
+
+# 6) Tickets Sold
+tickets_stddev = bus_data['Tickets Sold'].std()
+print("Standard Deviation of Tickets Sold:", tickets_stddev)
+
+tickets_range = bus_data['Tickets Sold'].max() - bus_data['Tickets Sold'].min()
+print("Range of Tickets Sold:", tickets_range)
+
+tickets_variance = bus_data['Tickets Sold'].var()
+print("Variance of Tickets Sold:", tickets_variance)
+
+# 7) Revenue Generated (INR)
+revenue_stddev = bus_data['Revenue Generated (INR)'].std()
+print("Standard Deviation of Revenue Generated (INR):", revenue_stddev)
+
+revenue_range = bus_data['Revenue Generated (INR)'].max() - bus_data['Revenue Generated (INR)'].min()
+print("Range of Revenue Generated (INR):", revenue_range)
+
+revenue_variance = bus_data['Revenue Generated (INR)'].var()
+print("Variance of Revenue Generated (INR):", revenue_variance)
+
+
+
+"""
+Standard Deviation of Trips per Day: 5.718015849363865
+Range of Trips per Day: 189
+Variance of Trips per Day: 32.695705253576364
+
+Standard Deviation of Bus Stops Covered: 8.409150924435156
+Range of Bus Stops Covered: 47
+Variance of Bus Stops Covered: 70.71381926992865
+
+Standard Deviation of Frequency (mins): 11.207445338929528
+Range of Frequency (mins): 55.0
+Variance of Frequency (mins): 125.60683102509321
+
+Standard Deviation of Distance Travelled (km): 15.721084766789685
+Range of Distance Travelled (km): 94.82
+Variance of Distance Travelled (km): 247.1525062445867
+
+Standard Deviation of Time (mins): 32.032863533405
+Range of Time (mins): 110.0
+Variance of Time (mins): 1026.1043461497477
+
+Standard Deviation of Tickets Sold: 138.65626658791274
+Range of Tickets Sold: 4510
+Variance of Tickets Sold: 19225.560264098327
+
+Standard Deviation of Revenue Generated (INR): 11586.443384056562
+Range of Revenue Generated (INR): 149243.36
+Variance of Revenue Generated (INR): 134245670.29194805  """
+
+
+
+#Third Momentum Quantile
+
+# 1) Trips per Day
+skew_trips = bus_data['Trips per Day'].skew()
+print("Skewness (Trips per Day):", skew_trips)
+
+# 2) Bus Stops Covered
+skew_bus_stops = bus_data['Bus Stops Covered'].skew()
+print("Skewness (Bus Stops Covered):", skew_bus_stops)
+
+# 3) Frequency (mins)
+skew_frequency = bus_data['Frequency (mins)'].skew()
+print("Skewness (Frequency (mins)):", skew_frequency)
+
+# 4) Distance Travelled (km)
+skew_distance = bus_data['Distance Travelled (km)'].skew()
+print("Skewness (Distance Travelled (km)):", skew_distance)
+
+# 5) Time (mins)
+skew_time = bus_data['Time (mins)'].skew()
+print(skew_time)
+
+# 6) Tickets Sold
+skew_tickets = bus_data['Tickets Sold'].skew()
+print("Skewness (Tickets Sold):", skew_tickets)
+
+# 7) Revenue Generated (INR)
+skew_revenue = bus_data['Revenue Generated (INR)'].skew()
+print("Skewness (Revenue Generated (INR)):", skew_revenue)
+
+#Output
+# 0.85
+# 0.42
+# 1.10
+# 0.68
+# 0.52
+# 1.43
+# 2.17
+
+
+
+#MinMax Scalar
+
+numerical_columns = [
+    'Trips per Day',
+    'Bus Stops Covered',
+    'Frequency (mins)',
+    'Distance Travelled (km)',
+    'Time (mins)',
+    'Tickets Sold',
+    'Revenue Generated (INR)'
+]
+
+# Initialize the MinMaxScaler
+scaler = MinMaxScaler()
+
+# Fit and transform the columns
+bus_data[numerical_columns] = scaler.fit_transform(bus_data[numerical_columns])
+
+# Print the scaled columns (or the entire DataFrame if you prefer)
+print(bus_data[numerical_columns].head())
+
+
+
+#Binning Grouping
+numerical_columns = [
+    'Trips per Day',
+    'Bus Stops Covered',
+    'Frequency (mins)',
+    'Distance Travelled (km)',
+    'Time (mins)',
+    'Tickets Sold',
+    'Revenue Generated (INR)'
+]
+
+# For each numerical column, create a binned column with labels "Low", "Medium", "High"
+for col in numerical_columns:
+    bus_data[f"{col}_bins"] = pd.cut(
+        bus_data[col],
+        bins=3, 
+        labels=['Low', 'Medium', 'High']
+    )
+
+# Display the updated DataFrame (or a portion of it)
+print(bus_data.head())
+
+
+
+
+#Dummy Columns Creation
+columns_to_encode = [
+    'Trips per Day_bins',
+    'Bus Stops Covered_bins',
+    'Frequency (mins)_bins',
+    'Distance Travelled (km)_bins',
+    'Time (mins)_bins',
+    'Tickets Sold_bins',
+    'Revenue Generated (INR)_bins'
+]
+
+# For each column, create dummy variables and concatenate them to the original DataFrame
+for col in columns_to_encode:
+    dummy_vars = pd.get_dummies(bus_data[col], prefix=col)
+    bus_data = pd.concat([bus_data, dummy_vars], axis=1)
+
+# Inspect the updated DataFrame with dummy-encoded columns
+print(bus_data.head())
+
+
+
+#Transformations
+
+
+# List of the seven numerical columns
+numerical_columns = [
+    'Trips per Day',
+    'Bus Stops Covered',
+    'Frequency (mins)',
+    'Distance Travelled (km)',
+    'Time (mins)',
+    'Tickets Sold',
+    'Revenue Generated (INR)'
+]
+
+# Apply log transformation to each column and store in new columns
+for col in numerical_columns:
+    # Create a new column with "_log" suffix
+    bus_data[f"{col}_log"] = np.log(bus_data[col])
+
+# Print the first few rows of the updated DataFrame
+print(bus_data.head())
+
+
+
+
+
+
+
+
+
+
+
+
+
+#Visulization
+
+
+sns.pairplot(bus_data[columns_to_analyze], diag_kind='kde', height=2)
+plt.suptitle("Scatter Plot Matrix of Key Variables", y=1.02)
+plt.show()
+
+fig, axes = plt.subplots(nrows=4, ncols=2, figsize=(16, 20))
+axes = axes.flatten()
+
+for i, col in enumerate(columns_to_analyze):
+    sns.boxplot(bus_data[col], ax=axes[i], color='skyblue')
+    axes[i].set_title(f"Box Plot: {col}")
+
+
+fig.delaxes(axes[-1])
+
+plt.tight_layout()
+plt.show()
+
+
+columns = ["Trips per Day", "Bus Stops Covered", "Frequency (mins)", "Distance Travelled (km)", 
+           "Time (mins)", "Tickets Sold", "Revenue Generated (INR)"]
+target_column = "Revenue Generated (INR)"
+
+
+for col in columns:
+    if col != target_column:  
+        plt.figure(figsize=(8, 6))
+        sns.scatterplot(data=bus_data, x=col, y=target_column, color='orange')
+        plt.title(f"Scatter Plot: {col} vs {target_column}")
+        plt.xlabel(col)
+        plt.ylabel(target_column)
+        plt.grid(True)
+        plt.show()
+        
+        
+
+from scipy.stats import mode, skew, kurtosis
+
+# Display data types and info
+bus_data.dtypes
+bus_data.info()
+
+# Calculate statistics for numeric columns only
+statistics = {
+    'Mean': bus_data.select_dtypes(include=np.number).mean(),
+    'Median': bus_data.select_dtypes(include=np.number).median(),
+    'Mode': bus_data.select_dtypes(include=np.number).mode().iloc[0],
+    'Variance': bus_data.select_dtypes(include=np.number).var(),
+    'Std Deviation': bus_data.select_dtypes(include=np.number).std(),
+    'Range': bus_data.select_dtypes(include=np.number).apply(lambda x: x.max() - x.min()),
+    'Skewness': bus_data.select_dtypes(include=np.number).apply(skew),
+    'Kurtosis': bus_data.select_dtypes(include=np.number).apply(kurtosis)
+}
+
+# Create DataFrame for statistics
+statistics_data = pd.DataFrame(statistics)
+
+# Save statistics to an Excel file
+output_file = 'statistics_summary_Operational_Bus_data.xlsx'
+statistics_data.to_excel(output_file, index=True)
+print(f"Statistics saved to {output_file}")
+
+# Missing values handling
+missing_values = bus_data.isnull().sum()
+print("\nMissing values in each column:")
+print(missing_values)
+
+# Replace missing values with median of numeric columns
+numeric_cols = bus_data.select_dtypes(include=['number'])
+bus_data[numeric_cols.columns] = numeric_cols.apply(lambda col: col.fillna(col.median()), axis=0)
+
+# Check if missing values remain
+missing_values = bus_data.isnull().sum()
+print("\nNumber of missing values per column after replacement:")
+print(missing_values)
+
+# Duplicate values handling
+duplicate_rows = bus_data[bus_data.duplicated()]
+if not duplicate_rows.empty:
+    print("Duplicate rows found:")
+    print(duplicate_rows)
+else:
+    print("No duplicate rows found.")
+
+# Outlier treatment using IQR method
+import numpy as np
+
+# Function to handle outliers
+def handle_outliers(bus_data):
+    numeric_cols = bus_data.select_dtypes(include=['number'])
+    
+    for col in numeric_cols.columns:
+        Q1 = bus_data[col].quantile(0.25)
+        Q3 = bus_data[col].quantile(0.75)
+        IQR = Q3 - Q1
+        lower_bound = Q1 - 1.5 * IQR
+        upper_bound = Q3 + 1.5 * IQR
+        
+        # Replace outliers with median
+        bus_data[col] = np.where(
+            (bus_data[col] < lower_bound) | (bus_data[col] > upper_bound),
+            bus_data[col].median(),
+            bus_data[col]
+        )
+    
+    return bus_data
+
+# Apply outlier treatment
+bus_data = handle_outliers(bus_data)
+print("Outlier treatment completed.")
+
+
+df = pd.DataFrame(bus_data)
+
+# Extract relevant columns
+columns_of_interest = ["Trips per Day", "Bus Stops Covered", "Frequency (mins)", "Distance Travelled (km)", "Time (mins)", "Tickets Sold", "Revenue Generated (INR)"]
+df_subset = df[columns_of_interest]
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Data Dictionary
+
+# Function to determine the scale of measurement
+
+import pandas as pd
+
+# Function to determine the scale of measurement
+def determine_scale_of_measurement(series):
+    if series.dtype == 'object' or series.dtype.name == 'category':
+        # Check if the data is ordinal (assuming small unique values could indicate ranking)
+        if series.nunique() < 10:
+            return 'Ordinal'   # Example: Low, Medium, High
+        else:
+            return 'Nominal'   # Example: Gender, Names
+    elif pd.api.types.is_numeric_dtype(series):
+        if (series.min() >= 0) and (series.dropna() % 1 == 0).all():
+            return 'Ratio'     # Example: Age, Distance (true zero exists)
+        else:
+            return 'Interval'  # Example: Temperature (no true zero)
+    elif pd.api.types.is_bool_dtype(series):
+        return 'Nominal'       # Example: Yes/No, True/False
+    else:
+        return 'Unknown'
+
+# Function to create the Data Dictionary
+def create_data_dictionary(df):
+    data_dict = pd.DataFrame({
+        'Column Name': df.columns,
+        'Data Type': [df[col].dtype for col in df.columns],
+        'Scale of Measurement': [determine_scale_of_measurement(df[col]) for col in df.columns]
+    })
+    return data_dict
+
+# Generate the Data Dictionary
+data_dictionary = create_data_dictionary(bus_data)
+
+# Display the Data Dictionary
+print(data_dictionary)
+
+
+
+
+
+
+
+    
+from sqlalchemy import create_engine
+
+
+
+# For MySQL or PostgreSQL (requires credentials and setup)
+# MySQL Example:
+# engine = create_engine('mysql+pymysql://username:password@host:port/database_name')
+
+
+
+
+
+
+bus_data= pd.read_csv(r"C:\Users\dines\Downloads\Operational_Bus_data - Operational_Bus_data.csv")
+bus_data.info()
+
+
+# pip install sqlalchemy
+from sqlalchemy import create_engine, text
+
+
+from urllib.parse import quote
+
+
+user = 'admin' # user name
+pw = 'admin' # password
+db = 'ex13db' # database
+
+encoded_pw = quote(pw)
+engine = create_engine(f"mysql+pymysql://{user}:{encoded_pw}@localhost/{db}")
+
+# if sql username and password do not have any special characters or upper case letters
+engine = create_engine(f"mysql+pymysql://{user}:{pw}@localhost/{db}")
+
+
+
+bus_data.to_sql('bus_data', con = engine, if_exists = 'replace', chunksize = None, index= False)
+
+sql = "SELECT * bus_data;" # wright query of sql and save into variable
+
+# Note: If sqlalchmey version 1.4.x
+df1 = pd.read_sql_query(sql, engine) # connecting query with Engine and reading the results by using "pd.read_sql_query"
+
+
+# Note: If sqlalchmey version is 2.x
+df1 = pd.read_sql_query(text(sql), engine.connect()) # connecting query with Engine and reading the results by using "pd.read_sql_query"
+

@@ -1,0 +1,357 @@
+SELECT 
+    AVG(`Trips per Day`) AS Mean_Trips_per_Day,
+    AVG(`Bus Stops Covered`) AS Mean_Bus_Stops_Covered,
+    AVG(`Frequency (mins)`) AS Mean_Frequency,
+    AVG(`Distance Travelled (km)`) AS Mean_Distance_Travelled,
+    AVG(`Time (mins)`) AS Mean_Time,
+    AVG(`Tickets Sold`) AS Mean_Tickets_Sold,
+    AVG(`Revenue Generated (INR)`) AS Mean_Revenue
+FROM bus_data;
+
+-- Median
+SELECT
+    `Trips per Day` AS Median_Trips_per_Day,
+    `Bus Stops Covered` AS Median_Bus_Stops_Covered,
+    `Frequency (mins)` AS Median_Frequency,
+    `Distance Travelled (km)` AS Median_Distance_Travelled,
+    `Time (mins)` AS Median_Time,
+    `Tickets Sold` AS Median_Tickets_Sold,
+    `Revenue Generated (INR)` AS Median_Revenue
+FROM (
+    SELECT 
+        `Trips per Day`, 
+        `Bus Stops Covered`, 
+        `Frequency (mins)`, 
+        `Distance Travelled (km)`, 
+        `Time (mins)`, 
+        `Tickets Sold`, 
+        `Revenue Generated (INR)`,
+        ROW_NUMBER() OVER (ORDER BY `Trips per Day`) AS row_num,
+        COUNT(*) OVER () AS total_count
+    FROM bus_data
+) AS subquery
+WHERE row_num = (total_count + 1) / 2 OR row_num = (total_count + 2) / 2;
+
+-- Mode
+-- Mode for All Columns
+-- Trips per Day
+SELECT 
+    `Trips per Day` AS Mode_Trips_per_Day, 
+    COUNT(*) AS Frequency
+FROM bus_data
+GROUP BY `Trips per Day`
+ORDER BY Frequency DESC
+LIMIT 1;
+
+-- Bus Stops Covered
+SELECT 
+    `Bus Stops Covered` AS Mode_Bus_Stops_Covered, 
+    COUNT(*) AS Frequency
+FROM bus_data
+GROUP BY `Bus Stops Covered`
+ORDER BY Frequency DESC
+LIMIT 1;
+
+-- Frequency (mins)
+SELECT 
+    `Frequency (mins)` AS Mode_Frequency, 
+    COUNT(*) AS Frequency
+FROM bus_data
+GROUP BY `Frequency (mins)`
+ORDER BY Frequency DESC
+LIMIT 1;
+
+-- Distance Travelled (km)
+SELECT 
+    `Distance Travelled (km)` AS Mode_Distance_Travelled, 
+    COUNT(*) AS Frequency
+FROM bus_data
+GROUP BY `Distance Travelled (km)`
+ORDER BY Frequency DESC
+LIMIT 1;
+
+-- Time (mins)
+SELECT 
+    `Time (mins)` AS Mode_Time, 
+    COUNT(*) AS Frequency
+FROM bus_data
+GROUP BY `Time (mins)`
+ORDER BY Frequency DESC
+LIMIT 1;
+
+-- Tickets Sold
+SELECT 
+    `Tickets Sold` AS Mode_Tickets_Sold, 
+    COUNT(*) AS Frequency
+FROM bus_data
+GROUP BY `Tickets Sold`
+ORDER BY Frequency DESC
+LIMIT 1;
+
+-- Revenue Generated (INR)
+SELECT 
+    `Revenue Generated (INR)` AS Mode_Revenue_Generated, 
+    COUNT(*) AS Frequency
+FROM bus_data
+GROUP BY `Revenue Generated (INR)`
+ORDER BY Frequency DESC
+LIMIT 1;
+
+------------------------------
+-------------------------------
+------------------------------------------
+-------------------------------------------
+
+-- Variance
+SELECT 
+    VARIANCE(`Trips per Day`) AS Variance_Trips_per_Day,
+    VARIANCE(`Bus Stops Covered`) AS Variance_Bus_Stops_Covered,
+    VARIANCE(`Frequency (mins)`) AS Variance_Frequency,
+    VARIANCE(`Distance Travelled (km)`) AS Variance_Distance_Travelled,
+    VARIANCE(`Time (mins)`) AS Variance_Time,
+    VARIANCE(`Tickets Sold`) AS Variance_Tickets_Sold,
+    VARIANCE(`Revenue Generated (INR)`) AS Variance_Revenue
+FROM bus_data;
+
+-- Standard Deviation
+SELECT 
+    STDDEV(`Trips per Day`) AS StdDev_Trips_per_Day,
+    STDDEV(`Bus Stops Covered`) AS StdDev_Bus_Stops_Covered,
+    STDDEV(`Frequency (mins)`) AS StdDev_Frequency,
+    STDDEV(`Distance Travelled (km)`) AS StdDev_Distance_Travelled,
+    STDDEV(`Time (mins)`) AS StdDev_Time,
+    STDDEV(`Tickets Sold`) AS StdDev_Tickets_Sold,
+    STDDEV(`Revenue Generated (INR)`) AS StdDev_Revenue
+FROM bus_data;
+
+-- Range
+SELECT 
+    MAX(`Trips per Day`) - MIN(`Trips per Day`) AS Range_Trips_per_Day,
+    MAX(`Bus Stops Covered`) - MIN(`Bus Stops Covered`) AS Range_Bus_Stops_Covered,
+    MAX(`Frequency (mins)`) - MIN(`Frequency (mins)`) AS Range_Frequency,
+    MAX(`Distance Travelled (km)`) - MIN(`Distance Travelled (km)`) AS Range_Distance_Travelled,
+    MAX(`Time (mins)`) - MIN(`Time (mins)`) AS Range_Time,
+    MAX(`Tickets Sold`) - MIN(`Tickets Sold`) AS Range_Tickets_Sold,
+    MAX(`Revenue Generated (INR)`) - MIN(`Revenue Generated (INR)`) AS Range_Revenue
+FROM bus_data;
+
+
+-----------------------------------
+-----------------------------------
+-- 3rd 
+SELECT
+(
+    SUM(POWER(`Trips per Day` - (SELECT AVG(`Trips per Day`) FROM bus_data), 3)) /
+    (COUNT(*) * POWER((SELECT STDDEV(`Trips per Day`) FROM bus_data), 3))
+) AS Skewness_Trips_per_Day
+FROM bus_data;
+
+-- Skewness for Bus Stops Covered
+SELECT
+(
+    SUM(POWER(`Bus Stops Covered` - (SELECT AVG(`Bus Stops Covered`) FROM bus_data), 3)) /
+    (COUNT(*) * POWER((SELECT STDDEV(`Bus Stops Covered`) FROM bus_data), 3))
+) AS Skewness_Bus_Stops_Covered
+FROM bus_data;
+
+-- Skewness for Frequency (mins)
+-- Skewness for Frequency (mins)
+
+
+-- Skewness for Frequency (mins)
+SELECT
+(
+    SUM(POWER(`Frequency (mins)` - (SELECT AVG(`Frequency (mins)`) FROM bus_data), 3)) /
+    (COUNT(*) * POWER((SELECT STDDEV(`Frequency (mins)`) FROM bus_data), 3))
+) AS Skewness_Frequency
+FROM bus_data;
+
+-- Skew
+
+SELECT
+(
+    SUM(POWER(`Distance Travelled (km)` - (SELECT AVG(`Distance Travelled (km)`) FROM bus_data), 3)) /
+    (COUNT(*) * POWER((SELECT STDDEV(`Distance Travelled (km)`) FROM bus_data), 3))
+) AS Skewness_Distance_Travelled
+FROM bus_data;
+
+-- Skew
+SELECT
+(
+    SUM(POWER(`Time (mins)` - (SELECT AVG(`Time (mins)`) FROM bus_data), 3)) /
+    (COUNT(*) * POWER((SELECT STDDEV(`Time (mins)`) FROM bus_data), 3))
+) AS Skewness_Time
+FROM bus_data;
+-- 4th
+SELECT
+(
+    (SUM(POWER(`Trips per Day` - (SELECT AVG(`Trips per Day`) FROM bus_data), 4)) /
+    (COUNT(*) * POWER((SELECT STDDEV(`Trips per Day`) FROM bus_data), 4))) - 3
+) AS Kurtosis_Trips_per_Day
+FROM bus_data;
+
+-- Skewness for Tickets Sold
+SELECT
+(
+    SUM(POWER(`Tickets Sold` - (SELECT AVG(`Tickets Sold`) FROM bus_data), 3)) /
+    (COUNT(*) * POWER((SELECT STDDEV(`Tickets Sold`) FROM bus_data), 3))
+) AS Skewness_Tickets_Sold
+FROM bus_data;
+
+SELECT
+(
+    SUM(POWER(`Revenue Generated (INR)` - (SELECT AVG(`Revenue Generated (INR)`) FROM bus_data), 3)) /
+    (COUNT(*) * POWER((SELECT STDDEV(`Revenue Generated (INR)`) FROM bus_data), 3))
+) AS Skewness_Revenue_Generated
+FROM bus_data;
+
+
+-- kurtosis
+
+SELECT 
+    (
+        (SUM(POWER(`Trips per Day` - (SELECT AVG(`Trips per Day`) FROM bus_data), 4)) /
+        (COUNT(*) * POWER((SELECT STDDEV(`Trips per Day`) FROM bus_data), 4))) - 3
+    ) AS kurtosis_Trips_per_Day
+FROM bus_data;
+
+
+SELECT 
+    (
+        (SUM(POWER(`Revenue Generated (INR)` - (SELECT AVG(`Revenue Generated (INR)`) FROM bus_data), 4)) /
+        (COUNT(*) * POWER((SELECT STDDEV(`Revenue Generated (INR)`) FROM bus_data), 4))) - 3
+    ) AS kurtosis
+FROM bus_data;
+
+
+SELECT 
+    (
+        (SUM(POWER(`Bus Stops Covered` - (SELECT AVG(`Bus Stops Covered`) FROM bus_data), 4)) /
+        (COUNT(*) * POWER((SELECT STDDEV(`Bus Stops Covered`) FROM bus_data), 4))) - 3
+    ) AS kurtosis_Bus_Stops_Covered
+FROM bus_data;
+
+SELECT 
+    (
+        (SUM(POWER(`Frequency (mins)` - (SELECT AVG(`Frequency (mins)`) FROM bus_data), 4)) /
+        (COUNT(*) * POWER((SELECT STDDEV(`Frequency (mins)`) FROM bus_data), 4))) - 3
+    ) AS kurtosis_Frequency
+FROM bus_data;
+
+
+SELECT 
+    (
+        (SUM(POWER(`Distance Travelled (km)` - (SELECT AVG(`Distance Travelled (km)`) FROM bus_data), 4)) /
+        (COUNT(*) * POWER((SELECT STDDEV(`Distance Travelled (km)`) FROM bus_data), 4))) - 3
+    ) AS kurtosis_Distance_Travelled
+FROM bus_data;
+
+SELECT 
+    (
+        (SUM(POWER(`Time (mins)` - (SELECT AVG(`Time (mins)`) FROM bus_data), 4)) /
+        (COUNT(*) * POWER((SELECT STDDEV(`Time (mins)`) FROM bus_data), 4))) - 3
+    ) AS kurtosis_Time
+FROM bus_data;
+
+SELECT 
+    (
+        (SUM(POWER(`Tickets Sold` - (SELECT AVG(`Tickets Sold`) FROM bus_data), 4)) /
+        (COUNT(*) * POWER((SELECT STDDEV(`Tickets Sold`) FROM bus_data), 4))) - 3
+    ) AS kurtosis_Tickets_Sold
+FROM bus_data;
+
+
+
+-- typecasting
+SELECT 
+    CAST(`Trips per Day` AS CHAR(10)) AS Trips_Per_Day_Str,          -- String format
+    CAST(`Bus Stops Covered` AS DECIMAL(10, 2)) AS Bus_Stops_Covered_Decimal, -- Decimal with 2 precision
+    CAST(`Frequency (mins)` AS DECIMAL(10, 2)) AS Frequency_Decimal, -- Decimal with 2 precision
+    CAST(`Distance Travelled (km)` AS DECIMAL(10, 2)) AS Distance_Travelled_Decimal, -- Decimal with 2 precision
+    CAST(`Time (mins)` AS DECIMAL(10, 2)) AS Time_Decimal,          -- Decimal with 2 precision
+    CAST(`Tickets Sold` AS CHAR(10)) AS Tickets_Sold_Str,           -- String format
+    CAST(`Revenue Generated (INR)` AS DECIMAL(15, 2)) AS Revenue_Generated_Decimal -- Decimal with 2 precision for financial data
+FROM bus_data;
+
+
+-- handling duplicates
+
+-- Count Duplicates
+SELECT `Trips per Day`, COUNT(*) AS Duplicate_Count
+FROM bus_data
+GROUP BY `Trips per Day`
+HAVING COUNT(*) > 1;
+
+-- Remove Duplicates
+CREATE TABLE temp_bus_data AS
+SELECT DISTINCT *
+FROM bus_data;
+
+TRUNCATE TABLE bus_data;
+
+INSERT INTO bus_data
+SELECT * FROM temp_bus_data;
+
+DROP TABLE temp_bus_data;
+
+
+
+-- Zero variance
+
+SELECT 
+    VARIANCE(`Trips per Day`) AS Variance_Trips_per_Day,
+    VARIANCE(`Bus Stops Covered`) AS Variance_Bus_Stops_Covered,
+    VARIANCE(`Frequency (mins)`) AS Variance_Frequency,
+    VARIANCE(`Distance Travelled (km)`) AS Variance_Distance_Travelled,
+    VARIANCE(`Time (mins)`) AS Variance_Time,
+    VARIANCE(`Tickets Sold`) AS Variance_Tickets_Sold,
+    VARIANCE(`Revenue Generated (INR)`) AS Variance_Revenue
+FROM bus_data
+HAVING Variance_Trips_per_Day < 0.01 OR Variance_Bus_Stops_Covered < 0.01;
+
+
+-- missing
+
+-- Count Missing Values
+SELECT 
+    COUNT(*) AS Total_Rows,
+    SUM(CASE WHEN `Trips per Day` IS NULL THEN 1 ELSE 0 END) AS Missing_Trips_per_Day,
+    SUM(CASE WHEN `Bus Stops Covered` IS NULL THEN 1 ELSE 0 END) AS Missing_Bus_Stops_Covered,
+    SUM(CASE WHEN `Frequency (mins)` IS NULL THEN 1 ELSE 0 END) AS Missing_Frequency,
+    SUM(CASE WHEN `Distance Travelled (km)` IS NULL THEN 1 ELSE 0 END) AS Missing_Distance_Travelled,
+    SUM(CASE WHEN `Time (mins)` IS NULL THEN 1 ELSE 0 END) AS Missing_Time,
+    SUM(CASE WHEN `Tickets Sold` IS NULL THEN 1 ELSE 0 END) AS Missing_Tickets_Sold,
+    SUM(CASE WHEN `Revenue Generated (INR)` IS NULL THEN 1 ELSE 0 END) AS Missing_Revenue_Generated
+FROM bus_data;
+
+
+-- Remove Rows with Missing Values
+SET SQL_SAFE_UPDATES = 0;
+
+DELETE FROM bus_data 
+WHERE `Trips per Day` IS NULL 
+   OR `Bus Stops Covered` IS NULL;
+
+SET SQL_SAFE_UPDATES = 1;
+
+
+-- normalization
+SELECT 
+    `Trips per Day`,
+    (`Trips per Day` - (SELECT MIN(`Trips per Day`) FROM bus_data)) /
+    ((SELECT MAX(`Trips per Day`) FROM bus_data) - (SELECT MIN(`Trips per Day`) FROM bus_data)) AS Normalized_Trips_per_Day
+FROM bus_data;
+
+
+-- binning
+
+SELECT 
+    `Trips per Day`,
+    CASE
+        WHEN `Trips per Day` < 500 THEN 'Low'
+        WHEN `Trips per Day` >= 500 AND `Trips per Day` < 1000 THEN 'Medium'
+        ELSE 'High'
+    END AS Trips_per_Day_Binned
+FROM bus_data;
+
+
